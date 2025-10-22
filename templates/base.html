@@ -5,9 +5,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <title>{% block title %}Allwork{% endblock %}</title>
-    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <title>{% block title %}Allwork - Find Your Next Opportunity{% endblock %}</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="{% static 'img/favicon.png' %}">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Clicker+Script&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap 5.3 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-9ndCyUaIbzAi2FUVXJi0CjmCapSmO7SnpJef0486qhLnuZ2cdeRhO02iuK6FUUVM" crossorigin="anonymous">
+
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <!-- Custom CSS -->
     <link rel="stylesheet" type="text/css" href="{% static 'css/fontello.css' %}" />
     <link rel="stylesheet" type="text/css" href="{% static 'css/app.css' %}" />
     {% if user.is_authenticated and user.is_owner %}
@@ -15,95 +29,171 @@
     {% else %}
       <link rel="stylesheet" type="text/css" href="{% static 'css/freelancers.css' %}">
     {% endif %}
-    {% block styles %}
-
-    {% endblock %}
+    {% block styles %}{% endblock %}
 </head>
 <body>
-    <div class="container">
-        <nav class="navbar navbar-expand-lg navbar-light bg-light">
-            <a class="navbar-brand" href="{% url 'home' %}" >Allwork</a>
-            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand logo" href="{% url 'home' %}">
+                <span>Allwork</span>
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain" aria-controls="navbarMain" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
 
-            {% if user.is_authenticated %}
-                <div class="collapse navbar-collapse" id="navbarNavDropdown">
-                    <ul class="navbar-nav">
-                        <li class="nav-item active">
-                            <a class="nav-link btn btn-sm btn-outline-secondary float-right" href="{% url 'users:job_profile' user.username %}" >My jobs </a>
+            <div class="collapse navbar-collapse" id="navbarMain">
+                {% if user.is_authenticated %}
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'jobs:job_list' %}">
+                                <i class="fas fa-briefcase me-1"></i>All Jobs
+                            </a>
                         </li>
-                        <li>
-                            <a  href="{% url 'direct_messages:list_message' %}" class=" nav-link  btn btn-sm btn-outline-secondary float-right" type="button">Messages</a>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'users:job_profile' user.username %}">
+                                <i class="fas fa-folder me-1"></i>My Jobs
+                            </a>
                         </li>
-                        <li>
-                            <a  href="{% url 'jobs:job_list' %}" class=" nav-link  btn btn-sm btn-outline-secondary float-right" type="button">All jobs</a>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'direct_messages:list_message' %}">
+                                <i class="fas fa-envelope me-1"></i>Messages
+                            </a>
                         </li>
+                        {% if user.is_owner %}
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'users:list_freelancer' %}">
+                                <i class="fas fa-users me-1"></i>Freelancers
+                            </a>
+                        </li>
+                        {% endif %}
                     </ul>
-                </div>
 
-            {% else %}
-                <a href="{% url 'users:login' %}" class="btn btn-outline-success" role="button">Log in</a>
-                <a href="{% url 'users:signup' %}" class="btn btn-outline-success" role="button">Sign up</a>
-            {% endif %}
-
-
-
-            {% if user.is_authenticated and user.is_owner %}
-            <div class="collapse navbar-collapse justify-content-end" id="navbarCollapse">
-                <ul class="navbar-nav">
-                        <li class="nav-item">
-                            <a href="{% url 'jobs:job_add' %}" class="nav-link  btn btn-sm btn-outline-secondary float-right" type="button">Create Job</a>
-                        </li>
-                        <li class="nav-item">
-                            <a href="{% url 'users:list_freelancer'%}" class="nav-link  btn btn-sm btn-outline-secondary float-right" type="button">Freelancers</a>
-                        </li>
-                </ul>
-            </div>
-            {% endif %}
-
-            {% if user.is_authenticated %}
-                <div class="collapse navbar-collapse justify-content-end" id="navbarCollapse">
-                    <ul class="navbar-nav">
-                        <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle btn btn-sm btn-outline-secondary float-right" href="#" id="navbarDropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                            {{ user.username }}
+                    <div class="d-flex align-items-center gap-2">
+                        {% if user.is_owner %}
+                        <a href="{% url 'jobs:job_add' %}" class="btn btn-owner">
+                            <i class="fas fa-plus me-1"></i>Create Job
                         </a>
-                        <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
-                            <a class="dropdown-item" href="{% url 'users:user_profile' user.username %}">Settings</a>
-                            <a class="dropdown-item" href="{% url 'users:logout' %}">Logout</a>
+                        {% endif %}
+
+                        <div class="dropdown">
+                            <button class="btn btn-outline-primary dropdown-toggle" type="button" id="userDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="fas fa-user-circle me-1"></i>{{ user.username }}
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
+                                <li>
+                                    <a class="dropdown-item" href="{% url 'users:user_profile' user.username %}">
+                                        <i class="fas fa-cog me-2"></i>Settings
+                                    </a>
+                                </li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li>
+                                    <a class="dropdown-item" href="{% url 'users:logout' %}">
+                                        <i class="fas fa-sign-out-alt me-2"></i>Logout
+                                    </a>
+                                </li>
+                            </ul>
                         </div>
+                    </div>
+                {% else %}
+                    <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'jobs:job_list' %}">
+                                <i class="fas fa-briefcase me-1"></i>Browse Jobs
+                            </a>
                         </li>
                     </ul>
-                </div>
-            {% endif %}
-
-        </nav>
-    </div>
-
-    <div class="container my-4">
-        <div class="row justify-content-center">
-            <div class="col-md-10 col-sm-12">
-                <div class="card mb-3">
-                    <div class="card-body">
-                        {% block content %}
-
-                        {% endblock %}
-                    </div >
-                </div>
-                <footer>
-                    We are here to serve you better!
-                </footer>
+                    <div class="d-flex gap-2">
+                        <a href="{% url 'users:login' %}" class="btn btn-outline-primary">
+                            <i class="fas fa-sign-in-alt me-1"></i>Log in
+                        </a>
+                        <a href="{% url 'users:signup' %}" class="btn btn-primary">
+                            <i class="fas fa-user-plus me-1"></i>Sign up
+                        </a>
+                    </div>
+                {% endif %}
             </div>
         </div>
-    </div>
-    <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js" integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q" crossorigin="anonymous"></script>
-    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js" integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl" crossorigin="anonymous"></script>
-    <script type="text/javascript">
-      $(function () {
-        $('[data-toggle="tooltip"]').tooltip();
-      })
+    </nav>
+
+    <!-- Main Content -->
+    <main class="py-4">
+        <div class="container">
+            {% if messages %}
+                <div class="row justify-content-center mb-4">
+                    <div class="col-lg-10">
+                        {% for message in messages %}
+                        <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                            {{ message }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            {% endif %}
+
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <div class="fade-in">
+                        {% block content %}{% endblock %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="mt-auto">
+        <div class="container">
+            <div class="row py-4">
+                <div class="col-md-6 mb-3 mb-md-0">
+                    <h5 class="logo mb-3">Allwork</h5>
+                    <p class="mb-0">Connecting talented freelancers with amazing opportunities.</p>
+                </div>
+                <div class="col-md-3 mb-3 mb-md-0">
+                    <h6 class="text-uppercase fw-bold mb-3">Quick Links</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="{% url 'home' %}">Home</a></li>
+                        <li><a href="{% url 'jobs:job_list' %}">Browse Jobs</a></li>
+                        {% if user.is_authenticated %}
+                        <li><a href="{% url 'users:job_profile' user.username %}">My Profile</a></li>
+                        {% endif %}
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h6 class="text-uppercase fw-bold mb-3">Connect</h6>
+                    <div class="d-flex gap-3">
+                        <a href="#" class="text-decoration-none">
+                            <i class="fab fa-twitter fa-lg"></i>
+                        </a>
+                        <a href="#" class="text-decoration-none">
+                            <i class="fab fa-linkedin fa-lg"></i>
+                        </a>
+                        <a href="#" class="text-decoration-none">
+                            <i class="fab fa-github fa-lg"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12 text-center py-3" style="border-top: 1px solid rgba(255,255,255,0.1);">
+                    <small>&copy; 2024 Allwork. We are here to serve you better!</small>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" integrity="sha384-geWF76RCwLtnZ8qwWowPQNguL3RmwHVBC9FhGdlKrxdiJJigb/j/68SIy3Te4Bkz" crossorigin="anonymous"></script>
+
+    <!-- Custom Scripts -->
+    <script>
+        // Initialize Bootstrap tooltips
+        const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]');
+        const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl));
     </script>
+
+    {% block scripts %}{% endblock %}
 </body>
 </html>

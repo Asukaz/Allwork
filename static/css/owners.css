@@ -1,0 +1,168 @@
+/* ========================================
+   OWNERS STYLES
+   ======================================== */
+
+/* Owner-specific theme colors */
+.owner-theme {
+  --theme-color: var(--color-owner);
+  --theme-color-dark: var(--color-owner-dark);
+  --theme-color-light: var(--color-owner-light);
+}
+
+/* Owner Profile Card */
+.owner-profile-card {
+  background: linear-gradient(135deg, var(--color-owner) 0%, var(--color-owner-dark) 100%);
+  color: var(--color-white);
+  border-radius: var(--radius-2xl);
+  padding: 2rem;
+  box-shadow: var(--shadow-xl);
+}
+
+.owner-profile-card h2 {
+  color: var(--color-white);
+  font-weight: 700;
+  margin-bottom: var(--spacing-lg);
+}
+
+.owner-profile-card .badge {
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  color: var(--color-white);
+}
+
+/* Owner Dashboard */
+.owner-dashboard-card {
+  background: var(--color-white);
+  border-left: 4px solid var(--color-owner);
+  transition: all var(--transition-base);
+}
+
+.owner-dashboard-card:hover {
+  border-left-width: 8px;
+  transform: translateX(4px);
+}
+
+/* Owner Job Post Card */
+.owner-job-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.owner-job-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background: linear-gradient(180deg, var(--color-owner) 0%, var(--color-owner-dark) 100%);
+}
+
+.owner-job-card .card-header {
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.1) 0%, rgba(124, 58, 237, 0.05) 100%);
+  border-bottom: 2px solid var(--color-owner-light);
+}
+
+/* Owner Stats */
+.owner-stat-card {
+  background: linear-gradient(135deg, var(--color-white) 0%, var(--color-gray-50) 100%);
+  border: 2px solid var(--color-owner-light);
+  border-radius: var(--radius-xl);
+  padding: 1.5rem;
+  text-align: center;
+  transition: all var(--transition-base);
+}
+
+.owner-stat-card:hover {
+  border-color: var(--color-owner);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.owner-stat-card .stat-number {
+  font-size: 2.5rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--color-owner) 0%, var(--color-owner-dark) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.owner-stat-card .stat-label {
+  color: var(--color-gray-600);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Owner Action Buttons */
+.owner-action-btn {
+  background: linear-gradient(135deg, var(--color-owner) 0%, var(--color-owner-dark) 100%);
+  color: var(--color-white);
+  padding: 0.75rem 2rem;
+  border-radius: var(--radius-full);
+  font-weight: 600;
+  border: none;
+  box-shadow: var(--shadow-md);
+  transition: all var(--transition-base);
+}
+
+.owner-action-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-xl);
+  background: linear-gradient(135deg, var(--color-owner-dark) 0%, var(--color-secondary-dark) 100%);
+}
+
+/* Owner Badge */
+.badge-owner {
+  background: linear-gradient(135deg, var(--color-owner) 0%, var(--color-owner-dark) 100%);
+  color: var(--color-white);
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-full);
+  font-weight: 600;
+  font-size: 0.75rem;
+  box-shadow: var(--shadow-sm);
+}
+
+/* Owner Alert */
+.alert-owner {
+  background: rgba(139, 92, 246, 0.1);
+  border-left: 4px solid var(--color-owner);
+  color: var(--color-owner-dark);
+  border-radius: var(--radius-lg);
+  padding: 1rem 1.5rem;
+}
+
+/* Owner List Item */
+.owner-list-item {
+  border-left: 3px solid transparent;
+  transition: all var(--transition-base);
+}
+
+.owner-list-item:hover {
+  border-left-color: var(--color-owner);
+  background: rgba(139, 92, 246, 0.05);
+}
+
+/* Owner Form Elements */
+.owner-form-control:focus {
+  border-color: var(--color-owner);
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.1);
+}
+
+/* Owner Header */
+.owner-header {
+  background: linear-gradient(135deg, var(--color-owner) 0%, var(--color-owner-dark) 100%);
+  color: var(--color-white);
+  padding: 3rem 0;
+  border-radius: 0 0 var(--radius-2xl) var(--radius-2xl);
+  margin-bottom: 2rem;
+  box-shadow: var(--shadow-lg);
+}
+
+.owner-header h1 {
+  color: var(--color-white);
+  font-weight: 700;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}

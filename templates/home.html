@@ -1,26 +1,264 @@
 {% extends 'base.html' %}
 
 {% block content %}
-    {% if  user.is_authenticated and user.is_freelancer %}
-    <h2>Hello, {{ user.username }}</h2>
-    <p class="lead">
-        Find a job!
-    </p>
+    {% if user.is_authenticated and user.is_freelancer %}
+        <!-- Freelancer Dashboard -->
+        <div class="freelancer-header text-center">
+            <div class="container py-5">
+                <h1 class="display-4 mb-3">
+                    <i class="fas fa-hand-wave me-2"></i>Welcome back, {{ user.username }}!
+                </h1>
+                <p class="lead mb-4">Ready to find your next opportunity?</p>
+                <a href="{% url 'jobs:job_list' %}" class="btn btn-light btn-lg shadow-soft">
+                    <i class="fas fa-search me-2"></i>Browse Available Jobs
+                </a>
+            </div>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="row g-4 my-4">
+            <div class="col-md-4">
+                <div class="freelancer-stat-card">
+                    <i class="fas fa-briefcase stat-icon mb-3" style="font-size: 2rem; color: var(--color-freelancer);"></i>
+                    <div class="stat-number">0</div>
+                    <div class="stat-label">Active Applications</div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="freelancer-stat-card">
+                    <i class="fas fa-check-circle stat-icon mb-3" style="font-size: 2rem; color: var(--color-success);"></i>
+                    <div class="stat-number">0</div>
+                    <div class="stat-label">Completed Jobs</div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="freelancer-stat-card">
+                    <i class="fas fa-envelope stat-icon mb-3" style="font-size: 2rem; color: var(--color-info);"></i>
+                    <div class="stat-number">0</div>
+                    <div class="stat-label">Messages</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="card shadow-soft">
+            <div class="card-body p-4">
+                <h3 class="card-title mb-4">
+                    <i class="fas fa-rocket me-2 text-gradient"></i>Quick Actions
+                </h3>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <a href="{% url 'jobs:job_list' %}" class="btn btn-freelancer w-100 py-3">
+                            <i class="fas fa-search me-2"></i>Find New Jobs
+                        </a>
+                    </div>
+                    <div class="col-md-6">
+                        <a href="{% url 'users:job_profile' user.username %}" class="btn btn-outline-primary w-100 py-3">
+                            <i class="fas fa-user me-2"></i>View My Profile
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
     {% elif user.is_authenticated and user.is_owner %}
-    <h2>Hello, {{ user.username }}</h2>
-    <p class="lead">
-        Create a job!
-    </p>
+        <!-- Owner Dashboard -->
+        <div class="owner-header text-center">
+            <div class="container py-5">
+                <h1 class="display-4 mb-3">
+                    <i class="fas fa-hand-wave me-2"></i>Welcome back, {{ user.username }}!
+                </h1>
+                <p class="lead mb-4">Manage your projects and find talented freelancers</p>
+                <a href="{% url 'jobs:job_add' %}" class="btn btn-light btn-lg shadow-soft">
+                    <i class="fas fa-plus me-2"></i>Post a New Job
+                </a>
+            </div>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="row g-4 my-4">
+            <div class="col-md-4">
+                <div class="owner-stat-card">
+                    <i class="fas fa-briefcase stat-icon mb-3" style="font-size: 2rem; color: var(--color-owner);"></i>
+                    <div class="stat-number">0</div>
+                    <div class="stat-label">Active Jobs</div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="owner-stat-card">
+                    <i class="fas fa-users stat-icon mb-3" style="font-size: 2rem; color: var(--color-info);"></i>
+                    <div class="stat-number">0</div>
+                    <div class="stat-label">Total Applications</div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="owner-stat-card">
+                    <i class="fas fa-check-circle stat-icon mb-3" style="font-size: 2rem; color: var(--color-success);"></i>
+                    <div class="stat-number">0</div>
+                    <div class="stat-label">Hired Freelancers</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="card shadow-soft">
+            <div class="card-body p-4">
+                <h3 class="card-title mb-4">
+                    <i class="fas fa-rocket me-2 text-gradient"></i>Quick Actions
+                </h3>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <a href="{% url 'jobs:job_add' %}" class="btn btn-owner w-100 py-3">
+                            <i class="fas fa-plus me-2"></i>Create New Job
+                        </a>
+                    </div>
+                    <div class="col-md-6">
+                        <a href="{% url 'users:list_freelancer' %}" class="btn btn-outline-primary w-100 py-3">
+                            <i class="fas fa-users me-2"></i>Browse Freelancers
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
     {% else %}
-    <h2>Welcome to the Allwork!</h2>
-    <p class="lead">
-        If you already have an account, go ahead and <a href="{% url 'users:login' %}">log in</a>. If you are new to Allworks, get started
-        by creating a <a href="{% url 'users:freelancer_signup' %}">Freelancer account</a> or a <a href="{% url 'users:owner_signup' %}">Project owner account</a>.
-    </p>
-    <hr>
-    <h3>What's this about?</h3>
-    <p>
-        Creating job marketplace...
-    </p>
+        <!-- Hero Section for Non-authenticated Users -->
+        <div class="text-center mb-5">
+            <div class="hero-section py-5">
+                <h1 class="display-3 fw-bold mb-4 text-gradient">
+                    Welcome to Allwork
+                </h1>
+                <p class="lead fs-4 mb-5" style="max-width: 700px; margin: 0 auto; color: var(--color-gray-700);">
+                    The modern marketplace connecting talented <span class="fw-bold" style="color: var(--color-freelancer);">freelancers</span>
+                    with innovative <span class="fw-bold" style="color: var(--color-owner);">project owners</span>
+                </p>
+                <div class="d-flex gap-3 justify-content-center flex-wrap mb-5">
+                    <a href="{% url 'users:freelancer_signup' %}" class="btn btn-freelancer btn-lg px-5 py-3">
+                        <i class="fas fa-user-check me-2"></i>Join as Freelancer
+                    </a>
+                    <a href="{% url 'users:owner_signup' %}" class="btn btn-owner btn-lg px-5 py-3">
+                        <i class="fas fa-briefcase me-2"></i>Post as Owner
+                    </a>
+                </div>
+                <p class="text-muted">
+                    Already have an account?
+                    <a href="{% url 'users:login' %}" class="text-decoration-none fw-bold" style="color: var(--color-primary);">
+                        Log in <i class="fas fa-arrow-right ms-1"></i>
+                    </a>
+                </p>
+            </div>
+        </div>
+
+        <!-- Features Section -->
+        <div class="row g-4 mb-5">
+            <div class="col-md-4">
+                <div class="card h-100 text-center border-0 shadow-soft hover-lift">
+                    <div class="card-body p-4">
+                        <div class="mb-4" style="font-size: 3rem; color: var(--color-freelancer);">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <h4 class="card-title fw-bold mb-3">Find Opportunities</h4>
+                        <p class="card-text text-muted">
+                            Discover exciting projects that match your skills and expertise.
+                            Browse through hundreds of job listings daily.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 text-center border-0 shadow-soft hover-lift">
+                    <div class="card-body p-4">
+                        <div class="mb-4" style="font-size: 3rem; color: var(--color-owner);">
+                            <i class="fas fa-handshake"></i>
+                        </div>
+                        <h4 class="card-title fw-bold mb-3">Connect & Collaborate</h4>
+                        <p class="card-text text-muted">
+                            Build meaningful professional relationships. Communicate directly
+                            with clients through our integrated messaging system.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 text-center border-0 shadow-soft hover-lift">
+                    <div class="card-body p-4">
+                        <div class="mb-4" style="font-size: 3rem; color: var(--color-primary);">
+                            <i class="fas fa-rocket"></i>
+                        </div>
+                        <h4 class="card-title fw-bold mb-3">Grow Your Career</h4>
+                        <p class="card-text text-muted">
+                            Build your portfolio, gain experience, and advance your freelance
+                            career with quality projects from verified clients.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- How It Works Section -->
+        <div class="card mb-5 border-0 shadow-soft" style="background: linear-gradient(135deg, var(--color-gray-50) 0%, var(--color-white) 100%);">
+            <div class="card-body p-5">
+                <h2 class="text-center fw-bold mb-5">
+                    <i class="fas fa-lightbulb me-2 text-gradient"></i>How It Works
+                </h2>
+                <div class="row g-4">
+                    <div class="col-md-3 text-center">
+                        <div class="position-relative mb-4">
+                            <div class="d-inline-flex align-items-center justify-content-center rounded-circle"
+                                 style="width: 80px; height: 80px; background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%); color: white; font-size: 2rem; font-weight: bold;">
+                                1
+                            </div>
+                        </div>
+                        <h5 class="fw-bold mb-2">Create Account</h5>
+                        <p class="text-muted small">Sign up as a freelancer or project owner in seconds</p>
+                    </div>
+                    <div class="col-md-3 text-center">
+                        <div class="position-relative mb-4">
+                            <div class="d-inline-flex align-items-center justify-content-center rounded-circle"
+                                 style="width: 80px; height: 80px; background: linear-gradient(135deg, var(--color-freelancer) 0%, var(--color-freelancer-dark) 100%); color: white; font-size: 2rem; font-weight: bold;">
+                                2
+                            </div>
+                        </div>
+                        <h5 class="fw-bold mb-2">Post or Browse</h5>
+                        <p class="text-muted small">Post your job or browse available opportunities</p>
+                    </div>
+                    <div class="col-md-3 text-center">
+                        <div class="position-relative mb-4">
+                            <div class="d-inline-flex align-items-center justify-content-center rounded-circle"
+                                 style="width: 80px; height: 80px; background: linear-gradient(135deg, var(--color-owner) 0%, var(--color-owner-dark) 100%); color: white; font-size: 2rem; font-weight: bold;">
+                                3
+                            </div>
+                        </div>
+                        <h5 class="fw-bold mb-2">Apply or Hire</h5>
+                        <p class="text-muted small">Submit applications or review candidate profiles</p>
+                    </div>
+                    <div class="col-md-3 text-center">
+                        <div class="position-relative mb-4">
+                            <div class="d-inline-flex align-items-center justify-content-center rounded-circle"
+                                 style="width: 80px; height: 80px; background: linear-gradient(135deg, var(--color-success) 0%, #059669 100%); color: white; font-size: 2rem; font-weight: bold;">
+                                4
+                            </div>
+                        </div>
+                        <h5 class="fw-bold mb-2">Start Working</h5>
+                        <p class="text-muted small">Begin your project and collaborate to success</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CTA Section -->
+        <div class="text-center py-5 px-4 rounded-4 shadow-soft"
+             style="background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%); color: white;">
+            <h2 class="fw-bold mb-3">Ready to Get Started?</h2>
+            <p class="lead mb-4">Join thousands of freelancers and project owners today!</p>
+            <div class="d-flex gap-3 justify-content-center flex-wrap">
+                <a href="{% url 'users:freelancer_signup' %}" class="btn btn-light btn-lg px-5">
+                    <i class="fas fa-user-plus me-2"></i>Sign Up Now
+                </a>
+                <a href="{% url 'jobs:job_list' %}" class="btn btn-outline-light btn-lg px-5">
+                    <i class="fas fa-search me-2"></i>Browse Jobs
+                </a>
+            </div>
+        </div>
     {% endif %}
 {% endblock %}
